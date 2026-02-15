@@ -944,6 +944,10 @@
                         <span class="metric-value"><span id="psh">0.00</span><span class="unit">Jam</span></span>
                     </div>
                     <div class="metric">
+                        <span class="metric-label">Total Wp PV:</span>
+                        <span class="metric-value"><span id="pvwp">0</span><span class="unit">Wp</span></span>
+                    </div>
+                    <div class="metric">
                         <span class="metric-label">Status Charge:</span>
                         <span class="metric-value" id="chargestate">---</span>
                     </div>
@@ -1303,6 +1307,7 @@ function resetUI() {
         'voltagepv': '0.0',
         'currentpv': '0.0',
         'psh': '0.0',
+        'pvwp': '0',
         'tempmcu': '0.0',
         'tempheatsink': '0.0',
         'voltagebat': '0.0',
@@ -1548,6 +1553,10 @@ function updateUIWithData(data) {
     
     if (data.psh !== undefined) {
         updateElementText('psh', data.psh.toFixed(2));
+    }
+    
+    if (data.pvwp !== undefined) {
+        updateElementText('psh', data.pvwp.toFixed(0));
     }
     
     if (data.tempmcu !== undefined) {
