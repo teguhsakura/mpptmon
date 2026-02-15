@@ -21,6 +21,8 @@
     <!-- Tambahkan library MQTT.js -->
     <script src="./mqtt.min.js"></script>
     <script src="./chart.js"></script>
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
 
     <!-- PWA Manifest -->
     <link rel="manifest" href="./manifest.json">
@@ -268,104 +270,34 @@
             100% { opacity: 0; transform: translateY(10px); }
         }
 
-        /* Tabel Style untuk Mobile */
-        .daily-table, .monthly-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 12px;
-            font-size: 14px;
-            table-layout: fixed;
-        }
+        /* Tabel Style*/
+        /* Controls */
+        .view-controls { display: flex; gap: 10px; margin-bottom: 20px; }
+        .view-controls button { flex: 1; padding: 12px; font-weight: bold; cursor: pointer; border-radius: 8px; border: none; transition: 0.3s; color: white; }
+        .btn-table { background: #6c757d; }
+        .btn-chart { background: #6c757d; }
+        .btn-table:active, .btn-chart:active { opacity: 0.8; }
+
+        /* Data Sections dengan Border Berwarna */
+        .data-section { border-radius: 12px; padding: 10px; margin-bottom: 20px; background: #fff; overflow: hidden; }
+        .section-current { border: 2px solid #007BFF; } /* Border Biru */
+        .section-last { border: 2px solid #28a745; }    /* Border Hijau */
+
+        .section-title { padding: 10px; border-radius: 8px; font-weight: bold; text-align: center; margin-bottom: 10px; color: white; }
+        .title-current { background: #007BFF; }
+        .title-last { background: #28a745; }
         
-        .daily-table th, .daily-table td,
-        .monthly-table th, .monthly-table td {
-            padding: 10px 8px;
-            text-align: center;
-            border-bottom: 1px solid #ddd;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
-        }
+        /* Table Style */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 12px 10px; text-align: center; border-bottom: 1px solid #eee; }
         
-        .daily-table th {
-            background: linear-gradient(135deg, #3498db, #2980b9);
-            color: white;
-            font-weight: 600;
-            position: sticky;
-            top: 0;
-        }
-        
-        .monthly-table th {
-            background: linear-gradient(135deg, #2ecc71, #27ae60);
-            color: white;
-            font-weight: 600;
-            position: sticky;
-            top: 0;
-        }
-        
-        .daily-table tr:hover { background-color: #f0f7ff; }
-        .monthly-table tr:hover { background-color: #f0fff4; }
-        
-        /* Chart Container untuk Mobile - Horizontal */
-        .chart-container-mobile {
-            margin-top: 15px;
-            min-height: 250px;
-            width: 100%;
-            overflow-x: hidden;
-            overflow-y: hidden;
-            position: relative;
-        }
-        
-        .chart-container-mobile canvas {
-            display: block;
-        }
-        
-        .view-toggle {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin: 12px 0;
-            flex-wrap: wrap;
-            width: 100%;
-        }
-        
-        .view-toggle button {
-            padding: 10px 15px;
-            font-size: 14px;
-            font-weight: 600;
-            border-radius: 6px;
-            border: none;
-            cursor: pointer;
-            flex: 1;
-            min-width: 140px;
-            min-height: 44px;
-            max-width: calc(50% - 10px);
-        }
-        
-        .view-toggle button.daily {
-            background-color: #3498db;
-            color: white;
-        }
-        
-        .view-toggle button.daily:active {
-            background-color: #2980b9;
-        }
-        
-        .view-toggle button.monthly {
-            background-color: #2ecc71;
-            color: white;
-        }
-        
-        .view-toggle button.monthly:active {
-            background-color: #27ae60;
-        }
-        
-        /* Layout untuk tabel dan chart side-by-side */
-        .table-chart-container {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            width: 100%;
-        }
+        /* Header Tabel Berwarna */
+        #tableCurrent th { background: #007BFF; color: white; }
+        #tableLast th { background: #28a745; color: white; }
+
+        /* Chart Container */
+        .chart-wrapper { width: 100%; height: 300px; position: relative; }
+
         
         /* Hide class */
         .hidden {
@@ -1148,124 +1080,36 @@
             
             <!-- Tab Content: Riwayat Energi -->
             <div id="tab-energy" class="tab-content-main" style="display: none;">
-                <div class="dashboard-container">
-                    <!-- Bagian Riwayat Energi Harian -->
-                    <div class="data-section">
-                        <h2>📅 Riwayat Energi Harian</h2>
-                        <div class="control">
-                            <select id="yearSelectDaily">
-                                <option value="2025" selected>2025</option>
-                                <option value="2026">2026</option>
-                                <option value="2027">2027</option>
-                                <option value="2028">2028</option>
-                                <option value="2029">2029</option>
-                                <option value="2030">2030</option>
-                                <option value="2031">2031</option>
-                                <option value="2032">2032</option>
-                                <option value="2033">2033</option>
-                                <option value="2034">2034</option>
-                                <option value="2035">2035</option>
-                                <option value="2036">2036</option>
-                                <option value="2037">2037</option>
-                                <option value="2038">2038</option>
-                                <option value="2039">2039</option>
-                                <option value="2040">2040</option>
-                                <option value="2041">2041</option>
-                                <option value="2042">2042</option>
-                                <option value="2043">2043</option>
-                                <option value="2044">2044</option>
-                                <option value="2045">2045</option>
-                                <option value="2046">2046</option>
-                            </select>
-                            <select id="monthSelectDaily">
-                                <option value="">-- Pilih Bulan --</option>
-                                <option value="01">Januari (01)</option>
-                                <option value="02">Februari (02)</option>
-                                <option value="03">Maret (03)</option>
-                                <option value="04">April (04)</option>
-                                <option value="05">Mei (05)</option>
-                                <option value="06">Juni (06)</option>
-                                <option value="07">Juli (07)</option>
-                                <option value="08">Agustus (08)</option>
-                                <option value="09">September (09)</option>
-                                <option value="10">Oktober (10)</option>
-                                <option value="11">November (11)</option>
-                                <option value="12">Desember (12)</option>
-                            </select>
-                            <button type="button" class="daily-button" onclick="requestData('daily')">📊 Cek Data Harian</button>
-                        </div>
-                        <div class="status" id="dataStatusDaily"></div>
-                        
-                        <div class="view-toggle">
-                            <button class="daily" onclick="showEnergyView('daily', 'table')">📋 Lihat Daftar</button>
-                            <button class="daily" onclick="showEnergyView('daily', 'chart')">📈 Lihat Grafik</button>
-                        </div>
+            <div class="view-controls">
+                <button class="btn-table" onclick="toggleHistoryView('table')" style="background: #007BFF;">📋 Tabel</button>
+                <button class="btn-chart" onclick="toggleHistoryView('chart')" style="background: #28a745;">📈 Grafik</button>
+            </div>
 
-                        <div class="table-chart-container">
-                            <div id="tableViewDaily" class="table-container">
-                                <table class="daily-table">
-                                    <thead><tr><th>Tanggal</th><th>Energi</th></tr></thead>
-                                    <tbody id="tableBodyDaily"></tbody>
-                                </table>
-                            </div>
-
-                            <div id="chartViewDaily" class="chart-container-mobile" style="display:none;">
-                                <canvas id="energyChartDaily"></canvas>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Bagian Riwayat Energi Bulanan -->
-                    <div class="data-section monthly-section">
-                        <h2>📊 Riwayat Energi Bulanan</h2>
-                        <div class="control">
-                            <select id="yearSelectMonthly">
-                                <option value="2025" selected>2025</option>
-                                <option value="2026">2026</option>
-                                <option value="2027">2027</option>
-                                <option value="2028">2028</option>
-                                <option value="2029">2029</option>
-                                <option value="2030">2030</option>
-                                <option value="2031">2031</option>
-                                <option value="2032">2032</option>
-                                <option value="2033">2033</option>
-                                <option value="2034">2034</option>
-                                <option value="2035">2035</option>
-                                <option value="2036">2036</option>
-                                <option value="2037">2037</option>
-                                <option value="2038">2038</option>
-                                <option value="2039">2039</option>
-                                <option value="2040">2040</option>
-                                <option value="2041">2041</option>
-                                <option value="2042">2042</option>
-                                <option value="2043">2043</option>
-                                <option value="2044">2044</option>
-                                <option value="2045">2045</option>
-                                <option value="2046">2046</option>
-                            </select>
-                            <button type="button" class="monthly-button" onclick="requestData('monthly')">📅 Cek Data Bulanan</button>
-                        </div>
-                        <div class="status" id="dataStatusMonthly"></div>
-                        
-                        <div class="view-toggle">
-                            <button class="monthly" onclick="showEnergyView('monthly', 'table')">📋 Lihat Daftar</button>
-                            <button class="monthly" onclick="showEnergyView('monthly', 'chart')">📈 Lihat Grafik</button>
-                        </div>
-
-                        <div class="table-chart-container">
-                            <div id="tableViewMonthly" class="table-container">
-                                <table class="monthly-table">
-                                    <thead><tr><th>Bulan</th><th>Energi</th></tr></thead>
-                                    <tbody id="tableBodyMonthly"></tbody>
-                                </table>
-                            </div>
-
-                            <div id="chartViewMonthly" class="chart-container-mobile" style="display:none;">
-                                <canvas id="energyChartMonthly"></canvas>
-                            </div>
-                        </div>
-                    </div>
+            <div class="data-section section-current">
+              <div class="section-title title-current">📊 ENERGI BULAN INI</div>
+                <div id="tableContainerCurrent">
+                  <table id="tableCurrent">
+                    <thead><tr><th>Tanggal</th><th>Total Energi</th></tr></thead>
+                    <tbody></tbody>
+                  </table>
                 </div>
+              <div id="chartContainerCurrent" class="chart-wrapper hidden">
+                <canvas id="chartCurrent"></canvas>
+              </div>
+            </div>
+
+            <div class="data-section section-last">
+              <div class="section-title title-last">📉 ENERGI BULAN LALU</div>
+               <div id="tableContainerLast">
+                <table id="tableLast">
+                    <thead><tr><th>Tanggal</th><th>Total Energi</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+               </div>
+               <div id="chartContainerLast" class="chart-wrapper hidden">
+                <canvas id="chartLast"></canvas>
+               </div>
+              </div>
             </div>
 
             
@@ -1550,8 +1394,16 @@ function setupMQTTEvents() {
     });
     
     mqttClient.on('message', function (topic, message) {
-        console.log(`📨 Message from ${topic}:`, message.toString().substring(0, 100) + '...');
-        processMQTTMessage(message.toString());
+        const msgString = message.toString();
+        // Jika pesan datang dari topik alldata
+        if (topic.endsWith('/alldata')) {
+            processMQTTMessage(msgString);
+        } 
+        // Jika pesan datang dari topik riwayat
+        else if (topic.endsWith('/riwayat')) {
+            processEnergyHistory(msgString);
+        }
+        console.log(`📨 Message from ${topic}:`, msgString.substring(0, 50) + '...');
     });
     
     mqttClient.on('error', function (error) {
@@ -1579,13 +1431,15 @@ function setupMQTTEvents() {
 }
 
 function subscribeToTopic() {
-    if (mqttClient && isConnected && currentTopic) {
-        mqttClient.subscribe(currentTopic, { qos: 0 }, function (err) {
-            if (err) {
-                console.error('Subscription failed:', err);
-            } else {
-                console.log('✓ Subscribed to topic:', currentTopic);
-            }
+    if (mqttClient && isConnected && currentClientName) {
+        const topics = [
+            `mppt_techfine_samoto_amsan/${currentClientName}/alldata`,
+            `mppt_techfine_samoto_amsan/${currentClientName}/riwayat`
+        ];
+        
+        topics.forEach(t => {
+            mqttClient.subscribe(t, { qos: 0 });
+            console.log('✓ Subscribed to:', t);
         });
     }
 }
@@ -1818,376 +1672,126 @@ function updateUIWithData(data) {
 }
 
 // ===== FUNGSI MQTT UNTUK TABEL ENERGI =====
-// Tambahkan fungsi ini di bagian FUNGSI MQTT UNTUK TABEL ENERGI
-function isDesktop() {
-    // Sesuaikan batas lebar ini sesuai keinginan Anda
-    return window.matchMedia('(min-width: 768px)').matches;
+let currentChart = null;
+let lastChart = null;
+
+function formatDate(str) {
+    return `${str.substring(0,2)}-${str.substring(2,4)}-20${str.substring(4,6)}`;
 }
 
-function initEnergyMQTT() {
-    if (energyMqttClient && energyMqttClient.connected) {
-        if (currentResponseTopic) {
-            energyMqttClient.unsubscribe(currentResponseTopic);
-        }
-        energyMqttClient.end();
-    }
-    
-    if (!currentClientName) return;
-    
-    const clientId = 'web_energy_' + Math.random().toString(16).substr(2, 8);
-    const baseTopic = `mppt_techfine_samoto_amsan/${currentClientName}`;
-    const requestTopic = `${baseTopic}/request`;
-    currentResponseTopic = `${baseTopic}/response`;
-    
-    energyMqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
-        clientId: clientId,
-        username: 'emqx',
-        password: 'public'
-    });
-    
-    energyMqttClient.on('connect', () => {
-        console.log(`✅ Energy MQTT connected for client: ${currentClientName}`);
+function processEnergyHistory(message) {
+    try {
+        const data = JSON.parse(message);
+        const now = new Date();
+        const currentMonth = (now.getMonth() + 1).toString().padStart(2, '0');
+        const currentYear = now.getFullYear().toString().substring(2);
         
-        energyMqttClient.subscribe(currentResponseTopic, (err) => {
-            if (!err) {
-                console.log(`Subscribed to ${currentResponseTopic}`);
-            }
-        });
-    });
-    
-    energyMqttClient.on('message', (topic, payload) => {
-        if (topic === currentResponseTopic) {
-            try {
-                const res = JSON.parse(payload.toString());
-                
-                if (res.type === 'daily') {
-                    processDailyResponse(res);
-                } else if (res.type === 'monthly') {
-                    processMonthlyResponse(res);
-                }
-            } catch (e) {
-                console.error('Error parsing response:', e);
-            }
-        }
-    });
-    
-    energyMqttClient.on('error', (err) => {
-        console.error('Energy MQTT error:', err);
-    });
+        const lastMonthDate = new Date();
+        lastMonthDate.setMonth(now.getMonth() - 1);
+        const lastMonth = (lastMonthDate.getMonth() + 1).toString().padStart(2, '0');
+        const lastYear = lastMonthDate.getFullYear().toString().substring(2);
+
+        const thisMonthData = data.filter(item => item[0].substring(2,6) === currentMonth + currentYear);
+        const prevMonthData = data.filter(item => item[0].substring(2,6) === lastMonth + lastYear);
+
+        updateHistoryUI(thisMonthData, 'Current');
+        updateHistoryUI(prevMonthData, 'Last');
+    } catch(e) { 
+        console.error("Error processing history data:", e); 
+    }
 }
 
-function requestData(type) {
-    if (!energyMqttClient || !energyMqttClient.connected) {
-        alert('Tidak terhubung ke MQTT. Silakan periksa koneksi.');
-        return;
-    }
+function updateHistoryUI(filteredData, type) {
+    const tbody = document.querySelector(`#table${type} tbody`);
+    if (!tbody) return;
+    tbody.innerHTML = "";
     
-    if (!currentClientName) {
-        alert('Nama klien belum dipilih!');
-        return;
-    }
-    
-    const baseTopic = `mppt_techfine_samoto_amsan/${currentClientName}/request`;
-    let payload = {};
-    
-    if (type === 'daily') {
-        const year = document.getElementById('yearSelectDaily').value;
-        const month = document.getElementById('monthSelectDaily').value;
-        if (!month) {
-            alert('Pilih bulan terlebih dahulu!');
-            return;
-        }
-        payload = {
-            action: 'fetch',
-            type: 'daily',
-            year: year,
-            month: month
-        };
-        document.getElementById('dataStatusDaily').className = 'status loading';
-        document.getElementById('dataStatusDaily').textContent = '📤 Mengirim permintaan data harian...';
-    } else if (type === 'monthly') {
-        const year = document.getElementById('yearSelectMonthly').value;
-        payload = {
-            action: 'fetch',
-            type: 'monthly',
-            year: year
-        };
-        document.getElementById('dataStatusMonthly').className = 'status loading';
-        document.getElementById('dataStatusMonthly').textContent = '📤 Mengirim permintaan data bulanan...';
-    }
-    
-    energyMqttClient.publish(baseTopic, JSON.stringify(payload));
-}
+    const labels = [];
+    const values = [];
 
-function processDailyResponse(res) {
-    currentDailyData = res;
-    const tableBody = document.getElementById('tableBodyDaily');
-    const statusEl = document.getElementById('dataStatusDaily');
-    
-    tableBody.innerHTML = '';
-    if (dailyChart) dailyChart.destroy();
+    // Hitung Total Energi dari data yang sudah difilter
+    const totalEnergy = filteredData.reduce((sum, item) => sum + item[1], 0);
 
-    if (res.found && res.data && res.data.length > 0) {
-        res.data.forEach(item => {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `<td>${item.date}</td><td>${item.energy.toFixed(2)} kWh</td>`;
-            tableBody.appendChild(tr);
-        });
+    const sortedTable = [...filteredData].sort((a,b) => b[0] - a[0]);
+    const sortedChart = [...filteredData].sort((a,b) => a[0] - b[0]);
 
-        const total = res.total !== undefined ? res.total.toFixed(2) : '0.00';
-        const totalRow = document.createElement('tr');
-        totalRow.style.background = '#e8f4fc';
-        totalRow.style.fontWeight = 'bold';
-        totalRow.innerHTML = `
-          <td style="color:green;"><strong>TOTAL BULAN INI</strong></td>
-          <td style="color:green;">${total} kWh</td>
-        `;
-        tableBody.appendChild(totalRow);
+    sortedTable.forEach(item => {
+        const formattedDate = formatDate(item[0]);
+        const row = `<tr><td>${formattedDate}</td><td><b>${item[1].toFixed(2)}</b> kWh</td></tr>`;
+        tbody.innerHTML += row;
+    });
 
-        statusEl.className = 'status success-daily';
-        statusEl.innerHTML = 
-          `✅ Data harian <span style="color:#27ae60;font-weight:bold;">${res.month}/${res.year}</span> ` +
-          `(<span style="color:#27ae60;font-weight:bold;">${res.data.length}</span> hari)<br>`;
-
-        renderDailyChart(res.data);
+    // Tambahkan baris TOTAL di paling bawah body tabel
+    if (filteredData.length > 0) {
+        const totalRow = `
+            <tr style="background-color: rgba(0,0,0,0.05); font-weight: bold; border-top: 2px solid #ddd;">
+                <td>TOTAL ENERGI</td>
+                <td style="color: ${type === 'Current' ? '#007BFF' : '#28a745'}">
+                    ${totalEnergy.toFixed(2)} kWh
+                </td>
+            </tr>`;
+        tbody.innerHTML += totalRow;
     } else {
-        statusEl.className = 'status notfound';
-        statusEl.textContent = `📭 Tidak ada data harian untuk ${res.month}/${res.year}`;
-        showEnergyView('daily', 'table');
+        tbody.innerHTML = "<tr><td colspan='2'>Tidak ada data</td></tr>";
     }
+
+    sortedChart.forEach(item => {
+        labels.push(formatDate(item[0]));
+        values.push(item[1]);
+    });
+
+    renderHistoryChart(type, labels, values);
 }
 
-function processMonthlyResponse(res) {
-    currentMonthlyData = res;
-    const tableBody = document.getElementById('tableBodyMonthly');
-    const statusEl = document.getElementById('dataStatusMonthly');
-    
-    tableBody.innerHTML = '';
-    if (monthlyChart) monthlyChart.destroy();
-
-    if (res.found && res.data && res.data.length > 0) {
-        res.data.sort((a, b) => {
-            const monthA = parseInt(a.date.split('-')[0]);
-            const monthB = parseInt(b.date.split('-')[0]);
-            return monthA - monthB;
-        });
-
-        const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 
-                           'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-
-        res.data.forEach(item => {
-            const monthNum = parseInt(item.date.split('-')[0]);
-            const monthName = monthNames[monthNum - 1] || `Bulan ${monthNum}`;
-            const year = item.date.split('-')[1];
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-                <td>${monthName} ${year}</td>
-                <td>${item.energy.toFixed(2)} kWh</td>
-            `;
-            tableBody.appendChild(tr);
-        });
-
-        const total = res.total !== undefined ? res.total.toFixed(2) : '0.00';
-        const totalRow = document.createElement('tr');
-        totalRow.style.background = '#e8f6ef';
-        totalRow.style.fontWeight = 'bold';
-        totalRow.innerHTML = `
-          <td style="color:blue;"><strong>TOTAL TAHUN INI</strong></td>
-          <td style="color:blue;">${total} kWh</td>
-        `;
-        tableBody.appendChild(totalRow);
-
-        statusEl.className = 'status success-monthly';
-        statusEl.innerHTML = 
-          `✅ Data bulanan <span style="color:#2980b9;font-weight:bold;">${res.year}</span> ` +
-          `(<span style="color:#2980b9;font-weight:bold;">${res.data.length}</span> bulan)<br>`;
-
-        renderMonthlyChart(res.data);
-    } else {
-        statusEl.className = 'status notfound';
-        statusEl.textContent = `📭 Tidak ada data bulanan untuk tahun ${res.year}`;
-        showEnergyView('monthly', 'table');
-    }
-}
-
-function renderDailyChart(data) {
-    const canvas = document.getElementById('energyChartDaily');
+function renderHistoryChart(type, labels, values) {
+    const canvas = document.getElementById(`chart${type}`);
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    const isMobile = window.innerHeight > window.innerWidth;
     
-    // Logika Deteksi Layar
-    const isDesktopView = isDesktop();
-    const axis = isDesktopView ? 'x' : 'y'; // 'x' untuk Vertikal (Desktop), 'y' untuk Horizontal (Mobile)
+    if(type === 'Current' && currentChart) currentChart.destroy();
+    if(type === 'Last' && lastChart) lastChart.destroy();
 
-    if (isDesktopView) {
-        // Mode Desktop (Vertikal): Tinggi Ditetapkan (e.g., 250px). Lebar akan 100%.
-        canvas.style.height = `250px`;
-        document.getElementById('chartViewDaily').style.height = `250px`;
-    } else {
-        // Mode Mobile (Horizontal): Hitung Tinggi Dinamis
-        const barHeight = 25; 
-        const axisPadding = 80; 
-        const requiredHeight = (data.length * barHeight) + axisPadding;
-        canvas.style.height = `${Math.max(250, requiredHeight)}px`;
-        document.getElementById('chartViewDaily').style.height = `${Math.max(250, requiredHeight)}px`;
-    }
+    const barColor = type === 'Current' ? '#007BFF' : '#28a745';
+    const borderColor = type === 'Current' ? '#0056b3' : '#1e7e34';
 
-    const labels = data.map(d => d.date);
-    const values = data.map(d => d.energy);
-
-    if (dailyChart) dailyChart.destroy();
-    
-    dailyChart = new Chart(ctx, {
+    const config = {
         type: 'bar',
         data: {
             labels: labels,
             datasets: [{
-                label: 'Energi Harian (kWh)',
+                label: 'Energi (kWh)',
                 data: values,
-                backgroundColor: '#3498db',
-                borderColor: '#2980b9',
+                backgroundColor: barColor,
+                borderColor: borderColor,
                 borderWidth: 1,
-                borderRadius: 5,
-                hoverBackgroundColor: '#2980b9'
+                borderRadius: 4
             }]
         },
         options: {
             responsive: true,
-            // 💡 PERBAIKAN: Selalu gunakan false agar lebar 100% di desktop
-            maintainAspectRatio: false, 
-            indexAxis: axis, 
-            plugins: {
-                legend: {
-                    display: false
-                }
-            },
-            scales: {
-                // ... (Konfigurasi scales tetap sama)
-                [isDesktopView ? 'x' : 'y']: {
-                    // Sumbu Kategori (Tanggal)
-                    ticks: {
-                        autoSkip: true,
-                        maxTicksLimit: 40
-                    }
-                },
-                [isDesktopView ? 'y' : 'x']: {
-                    // Sumbu Nilai (Energi)
-                    beginAtZero: true,
-                    title: { 
-                        display: true, 
-                        text: 'kWh',
-                        color: '#2980b9'
-                    }
-                }
-            }
+            maintainAspectRatio: false,
+            indexAxis: isMobile ? 'y' : 'x',
+            scales: { y: { beginAtZero: true } },
+            plugins: { legend: { display: false } }
         }
-    });
+    };
+
+    if(type === 'Current') currentChart = new Chart(ctx, config);
+    else lastChart = new Chart(ctx, config);
 }
 
-function renderMonthlyChart(data) {
-    const canvas = document.getElementById('energyChartMonthly');
-    const ctx = canvas.getContext('2d');
-
-    // Logika Deteksi Layar
-    const isDesktopView = isDesktop();
-    const axis = isDesktopView ? 'x' : 'y'; 
+// Fungsi toggle untuk tombol di dalam Tab Energi
+function toggleHistoryView(view) {
+    const isTable = (view === 'table');
+    document.getElementById('tableContainerCurrent').classList.toggle('hidden', !isTable);
+    document.getElementById('tableContainerLast').classList.toggle('hidden', !isTable);
+    document.getElementById('chartContainerCurrent').classList.toggle('hidden', isTable);
+    document.getElementById('chartContainerLast').classList.toggle('hidden', isTable);
     
-    data.sort((a, b) => {
-        const monthA = parseInt(a.date.split('-')[0]);
-        const monthB = parseInt(b.date.split('-')[0]);
-        return monthA - monthB;
-    });
-
-    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 
-                       'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-    
-    const labels = data.map(item => {
-        const monthNum = parseInt(item.date.split('-')[0]);
-        return monthNames[monthNum - 1] || `Bulan ${monthNum}`;
-    });
-    
-    const values = data.map(d => d.energy);
-
-    if (monthlyChart) monthlyChart.destroy();
-
-    if (isDesktopView) {
-        // Mode Desktop (Vertikal): Tinggi Ditetapkan (e.g., 250px). Lebar akan 100%.
-        canvas.style.height = `250px`;
-        document.getElementById('chartViewMonthly').style.height = `250px`;
-    } else {
-        // Mode Mobile (Horizontal): Hitung Tinggi Dinamis
-        const barHeight = 35; 
-        const axisPadding = 80;
-        const requiredHeight = (labels.length * barHeight) + axisPadding;
-        canvas.style.height = `${Math.max(250, requiredHeight)}px`;
-        document.getElementById('chartViewMonthly').style.height = `${Math.max(250, requiredHeight)}px`;
-    }
-
-    monthlyChart = new Chart(ctx, {
-        type: 'bar',
-        data: {
-            labels: labels,
-            datasets: [{
-                label: 'Energi Bulanan (kWh)',
-                data: values,
-                backgroundColor: '#2ecc71',
-                borderColor: '#27ae60',
-                borderWidth: 2,
-                borderRadius: 5,
-                hoverBackgroundColor: '#27ae60'
-            }]
-        },
-        options: {
-            responsive: true,
-            // 💡 PERBAIKAN: Selalu gunakan false agar lebar 100% di desktop
-            maintainAspectRatio: false, 
-            indexAxis: axis, 
-            plugins: {
-                legend: {
-                    display: false
-                }
-            },
-            scales: {
-                // ... (Konfigurasi scales tetap sama)
-                [isDesktopView ? 'x' : 'y']: {
-                    // Sumbu Kategori (Bulan)
-                },
-                [isDesktopView ? 'y' : 'x']: {
-                    // Sumbu Nilai (Energi)
-                    beginAtZero: true,
-                    title: { 
-                        display: true, 
-                        text: 'kWh',
-                        color: '#27ae60'
-                    }
-                }
-            }
-        }
-    });
-}
-
-function showEnergyView(type, view) {
-    if (type === 'daily') {
-        if (view === 'table') {
-            document.getElementById('tableViewDaily').style.display = 'block';
-            document.getElementById('chartViewDaily').style.display = 'none';
-        } else {
-            document.getElementById('tableViewDaily').style.display = 'none';
-            document.getElementById('chartViewDaily').style.display = 'block';
-            if (dailyChart) {
-                dailyChart.resize();
-            }
-        }
-    } else if (type === 'monthly') {
-        if (view === 'table') {
-            document.getElementById('tableViewMonthly').style.display = 'block';
-            document.getElementById('chartViewMonthly').style.display = 'none';
-        } else {
-            document.getElementById('tableViewMonthly').style.display = 'none';
-            document.getElementById('chartViewMonthly').style.display = 'block';
-            if (monthlyChart) {
-                monthlyChart.resize();
-            }
-        }
+    if(!isTable) {
+        if(currentChart) currentChart.resize();
+        if(lastChart) lastChart.resize();
     }
 }
 
@@ -2278,6 +1882,14 @@ document.addEventListener('DOMContentLoaded', function() {
     document.body.style.overflowX = 'hidden';
     window.addEventListener('resize', function() {
         document.body.style.overflowX = 'hidden';
+        // Tambahkan logika update chart riwayat
+        if(currentChart && lastChart) {
+            const isMobile = window.innerHeight > window.innerWidth;
+            currentChart.options.indexAxis = isMobile ? 'y' : 'x';
+            lastChart.options.indexAxis = isMobile ? 'y' : 'x';
+            currentChart.update();
+            lastChart.update();
+        }
     });
 });
 </script>
